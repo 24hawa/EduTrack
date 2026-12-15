@@ -155,15 +155,13 @@ The entity relationship diagram is in [ERD.md](http://ERD.md).
 
 &nbsp;
 
-![][image1]
+![Login page](images/login.png)
 
-Diagram 1.0. EduTrack Login page.
+*Figure 1: EduTrack login page*
 
-&nbsp;
+![Student list page](images/student-list.png)
 
-![][image2]
-
-Diagram 2.0. EduTrack Student List Page.
+*Figure 2: EduTrack student list page*
 
 &nbsp;
 
