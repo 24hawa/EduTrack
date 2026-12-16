@@ -49,6 +49,7 @@ Type: **A** \= automated (PHPUnit), **M** \= manual.
 | TC-013 | REQ-N-001 | M | Student list performance | Seed 500 students with 3 results each; log in and time the `/students` page | Page loads in 2 seconds or less |
 | TC-014 | REQ-N-003 | M | Responsive layout | Resize the browser window to phone width on the login and student pages | Layout adapts; no content is cut off |
 | TC-015 | REQ-N-006 | M | Unregistered email | Log in with an email that does not exist | "Invalid credentials" error is shown; no server error page |
+| TC-016 | REQ-N-001 | M | Valid login succeeds | Login with a password containing uppercase letters | Redirected to `/students` |
 
 ## 4\. Test Execution Results (Product Baseline v1.0.0-prod)
 
@@ -71,12 +72,13 @@ Fill in after running the tests. Do not record a result that was not actually ob
 | TC-013 | 16 Dec 2026 | QA Lead | Student list containing 500 students with three results each loaded within two seconds.&nbsp; | Pass&nbsp; |
 | TC-014 | 16 Dec 2026 | QA Lead | Login and student pages adapted to mobile screen widths without content being cut off.&nbsp; | Pass&nbsp; |
 | TC-015 | 16 Dec 2026 | QA Lead | Invalid credentials error displayed for an unregistered email without a server error.&nbsp; | Pass&nbsp; |
+| TC-015 | 16 Dec 2026 | QA Lead | Valid login successfully redirected the user to `/students`.&nbsp; | Pass&nbsp; |
 
 Summary
 
 | Total | Passed | Failed | Not executed |
 | :---- | :---- | :---- | :---- |
-| 15 | 15 | 0 | 0 |
+| 16 | 16 | 0 | 0 |
 
 Automated test output
 
