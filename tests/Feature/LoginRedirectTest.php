@@ -2,18 +2,12 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class LoginRedirectTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function LoginRedirectTest(): void
+    public function test_root_redirects_to_login(): void
     {
-        $response = $this->get('/');
-
-        $response->assertRedirect('/login');
+        $this->get('/')->assertRedirect('/login');
     }
 }
