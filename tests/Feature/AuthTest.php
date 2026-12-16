@@ -25,4 +25,11 @@ class AuthTest extends TestCase
     {
         $this->get('/students')->assertRedirect('/login');
     }
+    public function test_login_accepts_password_with_uppercase_letters(): void
+{
+    User::factory()->create(['email' => 'a@b.com', 'password' => bcrypt('Secret123')]);
+
+    $this->post('/login', ['email' => 'a@b.com', 'password' => 'Secret123'])
+        ->assertRedirect('/students');
+}
 }
