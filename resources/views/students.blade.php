@@ -24,6 +24,8 @@
         <span class="badge bg-secondary">{{ $students->count() }} students</span>
     </div>
 
+    <a href="/students/export" class="btn btn-edu btn-sm me-2">Export PDF</a>
+
     <div class="card shadow-sm border-0">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
