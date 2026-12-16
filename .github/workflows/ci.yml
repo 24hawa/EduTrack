@@ -1,4 +1,3 @@
-
 name: EduTrack CI
 
 on:
@@ -19,16 +18,16 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
-          extensions: mbstring, pdo_sqlite, sqlite3, dom, curl, xml, zip
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sqlite3
           coverage: none
 
       - name: Cache Composer packages
         uses: actions/cache@v4
         with:
           path: vendor
-          key: composer-php85-${{ hashFiles('composer.lock') }}
-          restore-keys: composer-php85-
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
 
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
