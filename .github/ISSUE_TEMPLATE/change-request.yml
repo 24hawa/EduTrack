@@ -1,0 +1,68 @@
+name: Change Request
+description: Submit a formal Change Request (CR) for a configuration item
+title: "[CR-XXX] "
+labels: ["change-request"]
+body:
+  - type: input
+    id: cr_id
+    attributes:
+      label: CR ID
+      placeholder: "CR-001"
+    validations:
+      required: true
+  - type: input
+    id: requester
+    attributes:
+      label: Requester
+      description: Person or stakeholder who asked for the change
+    validations:
+      required: true
+  - type: input
+    id: submission_date
+    attributes:
+      label: Submission date
+      placeholder: "2026-12-16"
+    validations:
+      required: true
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Change type
+      options:
+        - Critical defect
+        - New requirement
+        - Performance issue / environment change
+        - Enhancement (high-risk or low-ROI)
+    validations:
+      required: true
+  - type: input
+    id: affected_cis
+    attributes:
+      label: Affected Configuration Items
+      description: CI IDs from the CI Register
+      placeholder: "EDU-SRC-001, EDU-TST-002"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: textarea
+    id: justification
+    attributes:
+      label: Justification
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
