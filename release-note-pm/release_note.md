@@ -20,3 +20,6 @@ Baseline tag: v1.0.0-prod
 
 ## Configuration items
 - See docs/CI_Register.md
+
+## v1.1.0 (unreleased)
+- (changes will be listed here)
