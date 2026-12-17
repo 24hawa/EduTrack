@@ -1,0 +1,25 @@
+# EduTrack v1.0.0 Release Notes
+
+Release date: 16/12/2026
+Baseline tag: v1.0.0-prod
+
+## Features
+- Login and logout for administrators
+- Protected student list with average scores
+- Score colour bands (green, amber, red)
+
+## Database
+- Tables: users, students, results (see database/schema.sql)
+
+## Known limitations
+- No PDF export, single user role, no portfolio module
+
+## QA summary
+- Automated tests: 5 passed, 0 failed
+- Manual test results: see docs/TEST_CASES.md
+
+## Configuration items
+- See docs/CI_Register.md
+
+## v1.1.0 (unreleased)
+- (changes will be listed here)
