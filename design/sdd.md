@@ -1,5 +1,3 @@
-[SDD.md](https://github.com/user-attachments/files/36386449/SDD.md)
-
 # Software Design Description (SDD)
 
 **EduTrack: Student Portfolio & Assessment Management System**
@@ -7,10 +5,10 @@
 | Field | Detail |
 | :---- | :---- |
 | Document ID | EDU-SDD-001 |
-| Version | 1.0.0 |
-| Baseline | v1.0.0-des (Design Baseline) |
+| Version | 1.1.0 |
+| Baseline | v1.1.0-des (Updated for CR-002) |
 | Course | DEQ3093 Software Configuration Management (A261) |
-| Date | 15 December 2026 |
+| Date | 17 December 2026 |
 | Owner | System / Security Architect |
 
 Related design items: [Architecture](http://ARCHITECTURE.md) (EDU-ARC-001), [ERD](http://ERD.md) (EDU-ERD-001), [Use Case](http://USECASE.md) (EDU-UML-001).
@@ -21,7 +19,7 @@ Related design items: [Architecture](http://ARCHITECTURE.md) (EDU-ARC-001), [ERD
 
 ### 1.1 Purpose
 
-This document describes how EduTrack v1.0.0 is designed to satisfy the requirements in the SRS (EDU-SRS-001).
+This document describes how EduTrack v1.1.0 is designed to satisfy the requirements in the SRS (EDU-SRS-001).
 
 ### 1.2 Design approach
 
@@ -38,7 +36,7 @@ The layered architecture is shown in [ARCHITECTURE.md](http://ARCHITECTURE.md).
 | Presentation | Blade views, Bootstrap | Render login and student list pages |
 | Routing | `routes/web.php` | Map URLs to controllers; apply `auth` middleware |
 | Middleware | `auth`, CSRF | Block guests; protect forms |
-| Application | `AuthController`, `StudentController` | Handle login, logout and student listing |
+| Application | `AuthController`, `StudentController` | Handle login, logout, student listing and PDF export |
 | Domain | `User`, `Student`, `Result` models | Represent data and relationships |
 | Data | MySQL (`users`, `students`, `results`) | Persist data |
 
@@ -59,6 +57,7 @@ The layered architecture is shown in [ARCHITECTURE.md](http://ARCHITECTURE.md).
 | Method | Purpose |
 | :---- | :---- |
 | `index()` | Load students, compute each student's average score and show the student list view |
+| `exportPdf()` | Build a PDF of all students with their average scores using the dompdf library and return it as a download (added by CR-002) |
 
 ### 3.3 Models
 
@@ -143,13 +142,15 @@ The entity relationship diagram is in [ERD.md](http://ERD.md).
 | POST | `/login` | `AuthController@login` | Public (CSRF) |
 | POST | `/logout` | `AuthController@logout` | Authenticated (CSRF) |
 | GET | `/students` | `StudentController@index` | Authenticated |
+| GET | `/students/export` | `StudentController@exportPdf` | Authenticated |
 
 ### 5.2 Screens
 
 | Screen | Description |
 | :---- | :---- |
 | Login page | EduTrack logo, email and password fields, error message area, Log in button |
-| Student list | Navigation bar with logo, user name and Logout; student count badge; table with matric, name, programme and colour-coded average score |
+| Student list | Navigation bar with logo, user name and Logout; student count badge; table with matric, name, programme and colour-coded average score; Export PDF button |
+| PDF export | A downloadable A4 PDF with a title and a table of matric, name, programme and average score (added by CR-002) |
 
 &nbsp;
 
@@ -178,6 +179,7 @@ The entity relationship diagram is in [ERD.md](http://ERD.md).
 | Unauthorised access | `auth` middleware on `/students`; guests redirected to `/login` | REQ-F-004 |
 | Session handling | Laravel session; logout ends the session | REQ-F-003 |
 | Secrets | Credentials kept in `.env`, which is excluded from version control | REQ-N-005 |
+| PDF export access | Authentication middleware protects the export route; only logged-in users can download student reports | REQ-F-010 |
 
 ---
 
@@ -196,14 +198,16 @@ The entity relationship diagram is in [ERD.md](http://ERD.md).
 | REQ-N-003 | Bootstrap layout (`layouts/app`) |
 | REQ-N-004 | Laravel, MySQL stack |
 | REQ-N-005 | Git workflow, Change Request process |
+| REQ-F-010 | `StudentController@exportPdf`, `students-pdf` view, dompdf library (CR-002) |
 
 ---
 
 ## 8\. Design Constraints and Known Limitations
 
-- The average score is calculated per student when the list loads. This is acceptable for the expected data size in v1.0.0; any performance concern is handled through a Change Request.  
+- The average score is calculated per student when the list loads. This is acceptable for the expected data size in v1.1.0; any performance concern is handled through a Change Request.  
 - Only one user role exists.  
-- Reports cannot be exported in v1.0.0.
+- PDF export is available from v1.1.0 (CR-002); other export formats are not supported.
+- Third-party library: dompdf, required for PDF export.
 
 ---
 
@@ -212,6 +216,7 @@ The entity relationship diagram is in [ERD.md](http://ERD.md).
 | Version | Date | Description | Author |
 | :---- | :---- | :---- | :---- |
 | 1.0.0 | 15 Dec 2026 | Initial approved design (Design Baseline) | System / Security Architect |
+| 1.1.0 | 17 Dec 2026 | Added PDF export route and component under CR-002 | System / Security Architect |
 
 &nbsp;
 
