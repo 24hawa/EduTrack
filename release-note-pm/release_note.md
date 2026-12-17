@@ -22,4 +22,4 @@ Baseline tag: v1.0.0-prod
 - See docs/CI_Register.md
 
 ## v1.1.0 (unreleased)
-- (changes will be listed here)
+- CR-001 and CR-002: fixed login for uppercase passwords and added PDF export
