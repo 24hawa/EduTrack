@@ -6,7 +6,7 @@
 | Field | Detail |
 |---|---|
 | Document ID | EDU-REG-001 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Owner | Configuration Manager |
 | Course | DEQ3093 (A261) |
 
@@ -95,3 +95,4 @@ Total: 19 configuration items across requirement, design, source code, configura
 | Version | Date | Description | Author |
 |---|---|---|---|
 | 1.0.0 | 15 Dec 2026 | Initial register | Configuration Manager |
+| 1.1.0 | 17 Dec 2026 | Register after CR-001 through CR-003| Configuration Manager |
