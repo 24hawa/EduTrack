@@ -6,9 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
-    protected $guarded = ['name','matric','programme'];
+    protected $fillable = ['name', 'matric', 'programme'];
 
-    public function results(){ 
+    public function results()
+    {
         return $this->hasMany(Result::class);
-        }
+    }
 }
