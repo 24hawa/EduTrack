@@ -69,7 +69,7 @@ Fill in after running the tests. Do not record a result that was not actually ob
 | TC-010 | 16 Dec 2026 | QA Lead | One administrator and 50 students with results were successfully created.&nbsp; | Pass&nbsp; |
 | TC-011 | 16 Dec 2026 | QA Lead | Passwords were stored as bcrypt hashes beginning with `$2y$`, rather than plain text.&nbsp; | Pass&nbsp; |
 | TC-012 | 16 Dec 2026 | QA Lead | Server returned HTTP 419 when a POST request was submitted without a CSRF token.&nbsp; | Pass&nbsp; |
-| TC-013 | 16 Dec 2026 | QA Lead | Student list containing 500 students with three results each loaded within two seconds.&nbsp; | Pass&nbsp; |
+| TC-013 | 16 Dec 2026 | QA Lead | Before: avg 1.04 s, 501 queries. After: avg 0.52 s, 1 query. Requirement: 2 s or less.&nbsp; | Pass&nbsp; |
 | TC-014 | 16 Dec 2026 | QA Lead | Login and student pages adapted to mobile screen widths without content being cut off.&nbsp; | Pass&nbsp; |
 | TC-015 | 16 Dec 2026 | QA Lead | Invalid credentials error displayed for an unregistered email without a server error.&nbsp; | Pass&nbsp; |
 | TC-015 | 16 Dec 2026 | QA Lead | Valid login successfully redirected the user to `/students`.&nbsp; | Pass&nbsp; |
