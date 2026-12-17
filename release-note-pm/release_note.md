@@ -22,4 +22,5 @@ Baseline tag: v1.0.0-prod
 - See docs/CI_Register.md
 
 ## v1.1.0 (unreleased)
+- CR-003: optimised the student list query (501 queries down to 1)
 - CR-001 and CR-002: fixed login for uppercase passwords and added PDF export
