@@ -72,7 +72,7 @@ Fill in after running the tests. Do not record a result that was not actually ob
 | TC-013 | 16 Dec 2026 | QA Lead | Before: avg 1.04 s, 501 queries. After: avg 0.52 s, 1 query. Requirement: 2 s or less.&nbsp; | Pass&nbsp; |
 | TC-014 | 16 Dec 2026 | QA Lead | Login and student pages adapted to mobile screen widths without content being cut off.&nbsp; | Pass&nbsp; |
 | TC-015 | 16 Dec 2026 | QA Lead | Invalid credentials error displayed for an unregistered email without a server error.&nbsp; | Pass&nbsp; |
-| TC-015 | 16 Dec 2026 | QA Lead | Valid login successfully redirected the user to `/students`.&nbsp; | Pass&nbsp; |
+| TC-016 | 16 Dec 2026 | QA Lead | Valid login successfully redirected the user to `/students`.&nbsp; | Pass&nbsp; |
 
 Summary
 
